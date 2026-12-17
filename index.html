@@ -199,7 +199,7 @@ $('q').addEventListener('input',()=>render(true));
 $('closeP').onclick=closeP;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeP();closeF()}});
 tabs();
-fetch('products.json').then(r=>r.json()).then(d=>{P=d;render(true)}).catch(()=>{$('count').textContent='Katalog gagal dimuat, coba muat ulang.'});
+fetch('products.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{P=d;render(true)}).catch(()=>{$('count').textContent='Katalog gagal dimuat, coba muat ulang.'});
 }
 </script>
 </body>
