@@ -152,7 +152,7 @@ let P=[],tab=0,sel={},draft={},shown=30,cols=2;
 try{cols=+localStorage.getItem('edv-view')||2}catch(e){}
 const val=(p,k)=>k==='sz'?p.sz:k==='pr'?[p.p?'With price':'Price on request']:[p[k]];
 const match=(p,f)=>TABS[tab][1](p)&&Object.entries(f).every(([k,v])=>!v.size||val(p,k).some(x=>v.has(x)))&&(!$('q').value.trim()||[p.n,p.c,p.m,p.l,p.o,p.b,p.code].join(' ').toLowerCase().includes($('q').value.trim().toLowerCase()));
-const list=f=>P.filter(p=>match(p,f));
+const list=f=>{const L=P.filter(p=>match(p,f));return TABS[tab][0]==='EDV Luxe'?L.sort((a,b)=>a.lo-b.lo):L};
 function card(p){return `<button class="card" data-id="${p.id}"><div class="ph"><img src="img/${p.img[0]}" alt="${esc(p.n)}" loading="lazy"></div><div class="row"><span class="nm">${esc(p.n)}</span><span aria-hidden="true">+</span></div><div class="pr ${p.p?'':'muted'}">${esc(p.p||'Price on request')}</div></button>`}
 function render(reset){
   if(reset)shown=30;
