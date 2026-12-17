@@ -147,7 +147,7 @@ footer{border-top:1px solid var(--line);padding:26px 18px 100px;display:flex;fle
 const WA='6287780267610';
 const ORDER_URL=''; // isi dengan link website order; kosong = order lewat WhatsApp
 const SW={Hitam:'#111',Putih:'#fff',Krem:'#eadfcc',Cokelat:'#6b4a35',Merah:'#8e1b2b',Pink:'#e7a3b5',Ungu:'#a58fc9',Biru:'#6f8fb8',Hijau:'#8aa57e',Kuning:'#e9c53a','Abu-abu':'#9c9c9c',Multicolor:'conic-gradient(#e7a3b5 0 25%,#8aa57e 0 50%,#6f8fb8 0 75%,#e9c53a 0)'};
-const TABS=[['Semua',()=>true],['EDV Luxe',p=>p.a==='luxe'],['Dress',p=>p.m!=='Set'&&p.m!=='Tas'],['Set',p=>p.m==='Set'],['Kondangan',p=>p.o==='Kondangan'],['Pesta',p=>p.o==='Pesta'],['Formal',p=>p.o==='Formal'],['Casual',p=>p.o==='Casual'],['Liburan',p=>p.o==='Liburan'],['Tas',p=>p.m==='Tas']];
+const TABS=[['Semua',()=>true],['EDV Luxe',p=>p.a==='luxe'],['Dress',p=>p.m!=='Set'&&p.m!=='Tas'],['Set',p=>p.m==='Set'],['Bag',p=>p.m==='Tas'],['Kondangan',p=>p.o==='Kondangan'],['Pesta',p=>p.o==='Pesta'],['Formal',p=>p.o==='Formal'],['Casual',p=>p.o==='Casual'],['Liburan',p=>p.o==='Liburan']];
 const GROUPS=[['c','Warna'],['m','Model'],['l','Panjang'],['o','Occasion'],['sz','Ukuran'],['b','Brand'],['pr','Price']];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
