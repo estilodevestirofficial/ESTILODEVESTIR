@@ -145,15 +145,15 @@ const WA='6287780267610';
 const ORDER_URL=''; // isi dengan link website order; kosong = order lewat WhatsApp
 const SW={Hitam:'#111',Putih:'#fff',Krem:'#eadfcc',Cokelat:'#6b4a35',Merah:'#8e1b2b',Pink:'#e7a3b5',Ungu:'#a58fc9',Biru:'#6f8fb8',Hijau:'#8aa57e',Kuning:'#e9c53a','Abu-abu':'#9c9c9c',Multicolor:'conic-gradient(#e7a3b5 0 25%,#8aa57e 0 50%,#6f8fb8 0 75%,#e9c53a 0)'};
 const TABS=[['Semua',()=>true],['Dress',p=>p.m!=='Set'],['Set',p=>p.m==='Set'],['Kondangan',p=>p.o==='Kondangan'],['Pesta',p=>p.o==='Pesta'],['Formal',p=>p.o==='Formal'],['Casual',p=>p.o==='Casual'],['Liburan',p=>p.o==='Liburan']];
-const GROUPS=[['c','Warna'],['m','Model'],['l','Panjang'],['o','Occasion'],['sz','Ukuran'],['b','Brand'],['pr','Harga']];
+const GROUPS=[['c','Warna'],['m','Model'],['l','Panjang'],['o','Occasion'],['sz','Ukuran'],['b','Brand'],['pr','Price']];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let P=[],tab=0,sel={},draft={},shown=30,cols=2;
 try{cols=+localStorage.getItem('edv-view')||2}catch(e){}
-const val=(p,k)=>k==='sz'?p.sz:k==='pr'?[p.p?'Ada harga':'Tanya admin']:[p[k]];
+const val=(p,k)=>k==='sz'?p.sz:k==='pr'?[p.p?'With price':'Ask admin']:[p[k]];
 const match=(p,f)=>TABS[tab][1](p)&&Object.entries(f).every(([k,v])=>!v.size||val(p,k).some(x=>v.has(x)))&&(!$('q').value.trim()||[p.n,p.c,p.m,p.l,p.o,p.b,p.code].join(' ').toLowerCase().includes($('q').value.trim().toLowerCase()));
 const list=f=>P.filter(p=>match(p,f));
-function card(p){return `<button class="card" data-id="${p.id}"><div class="ph"><img src="img/${p.img[0]}" alt="${esc(p.n)}" loading="lazy"></div><div class="row"><span class="nm">${esc(p.n)}</span><span aria-hidden="true">+</span></div><div class="pr ${p.p?'':'muted'}">${esc(p.p||'Harga: tanya admin')}</div></button>`}
+function card(p){return `<button class="card" data-id="${p.id}"><div class="ph"><img src="img/${p.img[0]}" alt="${esc(p.n)}" loading="lazy"></div><div class="row"><span class="nm">${esc(p.n)}</span><span aria-hidden="true">+</span></div><div class="pr ${p.p?'':'muted'}">${esc(p.p||'Price: ask admin')}</div></button>`}
 function render(reset){
   if(reset)shown=30;
   const L=list(sel);
@@ -175,8 +175,8 @@ function openP(id){
   const p=P.find(x=>x.id==id);const code=p.code||`EDV-${String(id).padStart(3,'0')}`;
   const msg=encodeURIComponent(`Halo admin Estilo De Vestir, saya mau ${p.p?'order':'tanya ukuran & harga sewa'}: ${p.n} (kode ${code}).`);
   const wa=`https://wa.me/${WA}?text=${msg}`;
-  const order=p.p?`<a class="cta main wa" href="${ORDER_URL||wa}">Order via WhatsApp</a><a class="cta" href="https://wa.me/${WA}?text=${encodeURIComponent(`Halo admin, saya mau tanya soal ${p.n} (${code}).`)}">Chat admin</a>`:`<a class="cta main wa" href="${wa}">Tanya ukuran & harga via WhatsApp</a>`;
-  $('pd').innerHTML=`<div class="gal">${p.img.map(f=>`<img src="img/${f}" alt="${esc(p.n)}" loading="lazy">`).join('')}</div><div class="info"><h2>${esc(p.n)}</h2><div class="${p.p?'':'muted'}">${esc(p.p||'Harga sewa: tanya admin')}</div><dl><dt>Kode</dt><dd>${esc(code)}</dd>${p.b?`<dt>Brand</dt><dd>${esc(p.b)}</dd>`:''}<dt>Warna</dt><dd>${esc(p.c)}</dd><dt>Model</dt><dd>${esc(p.m)}</dd><dt>Panjang</dt><dd>${esc(p.l)}</dd><dt>Occasion</dt><dd>${esc(p.o)}</dd><dt>Ukuran</dt><dd>${p.s.length?p.s.map(esc).join('<br>'):'Tanya admin'}</dd></dl>${order}<p class="small">WhatsApp +62 877-8026-7610 · Ketersediaan mengikuti jadwal sewa.</p></div>`;
+  const order=p.p?`<a class="cta main wa" href="${ORDER_URL||wa}">Order via WhatsApp</a><a class="cta" href="https://wa.me/${WA}?text=${encodeURIComponent(`Halo admin, saya mau tanya soal ${p.n} (${code}).`)}">Chat admin</a>`:`<a class="cta main wa" href="${wa}">Ask size & price via WhatsApp</a>`;
+  $('pd').innerHTML=`<div class="gal">${p.img.map(f=>`<img src="img/${f}" alt="${esc(p.n)}" loading="lazy">`).join('')}</div><div class="info"><h2>${esc(p.n)}</h2><div class="${p.p?'':'muted'}">${esc(p.p||'Price: ask admin')}</div><dl><dt>Kode</dt><dd>${esc(code)}</dd>${p.b?`<dt>Brand</dt><dd>${esc(p.b)}</dd>`:''}<dt>Warna</dt><dd>${esc(p.c)}</dd><dt>Model</dt><dd>${esc(p.m)}</dd><dt>Panjang</dt><dd>${esc(p.l)}</dd><dt>Occasion</dt><dd>${esc(p.o)}</dd><dt>Ukuran</dt><dd>${p.s.length?p.s.map(esc).join('<br>'):'Ask admin'}</dd></dl>${order}<p class="small">WhatsApp +62 877-8026-7610 · Ketersediaan mengikuti jadwal sewa.</p></div>`;
   $('sheet').classList.add('on');$('sheet').scrollTop=0;document.body.style.overflow='hidden';
 }
 const closeP=()=>{$('sheet').classList.remove('on');document.body.style.overflow=''};
