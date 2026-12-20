@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loan Form — Estilo De Vestir</title>
+<title>Collaboration Agreement — Estilo De Vestir</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -50,15 +50,15 @@ footer a{color:inherit}
 </style>
 <div class="brand"><a href="/" aria-label="Beranda Estilo De Vestir"><img src="../logo.png" alt="Estilo De Vestir"></a></div>
 <header>
-<h1>Loan Form &amp; Agreement</h1>
-<p>Formulir peminjaman produk untuk talent &amp; collab. Dengan mengisi dan menandatangani form ini, peminjam bertanggung jawab penuh atas barang sampai diterima kembali oleh Estilo de Vestir.</p>
+<h1>Collaboration Agreement</h1>
+<p>Perjanjian collaboration antara Estilo de Vestir dan talent. Dengan mengisi dan menandatangani form ini, pihak talent bertanggung jawab penuh atas produk sampai diterima kembali oleh Estilo de Vestir.</p>
 </header>
 
 <main>
 <form id="f" novalidate>
 <section>
-<h2>Data Peminjam</h2>
-<p class="sub">Penanggung jawab barang selama dipinjam.</p>
+<h2>Data Talent &amp; PIC</h2>
+<p class="sub">Penanggung jawab produk selama masa collaboration.</p>
 <div class="grid">
 <label class="req">Nama lengkap PIC *<input id="pic" required autocomplete="name"></label>
 <label class="req">Talent / instansi *<input id="talent" required></label>
@@ -80,7 +80,7 @@ footer a{color:inherit}
 </section>
 
 <section>
-<h2>Look yang Dipinjam</h2>
+<h2>Look Collaboration</h2>
 <p class="sub">Tulis nama look sesuai katalog.</p>
 <div id="items"></div>
 <button type="button" id="add">+ Tambah look</button>
@@ -99,7 +99,7 @@ footer a{color:inherit}
 <div class="row"><button type="button" id="clr">Hapus</button></div>
 <div class="err" id="err" role="alert"></div>
 <div class="row"><button class="pri full" type="submit">Lanjut</button></div>
-<p class="note">Dengan menekan Lanjut, peminjam menyetujui seluruh ketentuan di atas.</p>
+<p class="note">Dengan menekan Lanjut, pihak talent menyetujui seluruh ketentuan di atas.</p>
 </section>
 </form>
 
@@ -129,12 +129,12 @@ footer a{color:inherit}
 const $=id=>document.getElementById(id);
 const ADMIN='6287780267610';
 const terms=[
-'Barang wajib dikembalikan paling lambat pada tanggal kembali yang tertulis, dalam kondisi sama seperti saat diterima.',
-'Barang tidak boleh dicuci, dipermak, digunting, atau diubah dalam bentuk apa pun. Laundry dilakukan oleh Estilo de Vestir.',
+'Produk wajib dikembalikan paling lambat pada tanggal kembali yang tertulis, dalam kondisi sama seperti saat diterima.',
+'Produk tidak boleh dicuci, dipermak, digunting, atau diubah dalam bentuk apa pun. Laundry dilakukan oleh Estilo de Vestir.',
 'Kerusakan, noda permanen, atau kehilangan wajib diganti sebesar harga retail produk.',
-'Ongkos kirim pengembalian ditanggung peminjam. Nomor resi wajib dikirim ke admin di hari pengiriman.',
-'Barang hanya dipakai oleh talent yang disebutkan, untuk acara yang disebutkan, dan tidak dipinjamkan ke pihak lain.',
-'Peminjam wajib tag / mention @estilodevestir__ di konten acara yang menampilkan produk.',
+'Ongkos kirim pengembalian ditanggung pihak talent. Nomor resi wajib dikirim ke admin di hari pengiriman.',
+'Produk hanya dipakai oleh talent yang disebutkan, untuk acara yang disebutkan, dan tidak dipindahtangankan ke pihak lain.',
+'Talent wajib tag / mention @estilodevestir__ di konten acara yang menampilkan produk.',
 'Keterlambatan pengembalian wajib dikonfirmasi ke admin sebelum tanggal kembali.'
 ];
 $('terms').innerHTML=terms.map(t=>`<li>${t}</li>`).join('');
@@ -164,14 +164,14 @@ e.preventDefault();const err=$('err');
 const miss=[...document.querySelectorAll('#f [required]')].filter(x=>!x.value.trim());
 const list=[...items.children].map(d=>[d.querySelector('.nm').value.trim(),d.querySelector('.sz').value.trim()]).filter(x=>x[0]);
 if(miss.length){err.textContent='Lengkapi semua kolom bertanda *.';miss[0].focus();return}
-if(!list.length){err.textContent='Isi minimal satu look yang dipinjam.';return}
+if(!list.length){err.textContent='Isi minimal satu look.';return}
 if($('tglKembali').value<$('tglAcara').value){err.textContent='Tanggal kembali tidak boleh sebelum tanggal acara.';return}
 if(read.getAttribute('aria-pressed')!=='true'){err.textContent='Baca ketentuan lalu tekan "Sudah baca".';read.focus();return}
 if(!drawn){err.textContent='Tanda tangan PIC belum diisi.';return}
 err.textContent='';
 const now=new Date().toLocaleString('id-ID',{dateStyle:'long',timeStyle:'short'});
 const txt=[
-'*ESTILO DE VESTIR — LOAN FORM & AGREEMENT*',
+'*ESTILO DE VESTIR — COLLABORATION AGREEMENT*',
 '',
 'PIC: '+$('pic').value,
 'Talent/instansi: '+$('talent').value,
@@ -182,7 +182,7 @@ const txt=[
 'Tanggal acara: '+fmt($('tglAcara').value),
 '*Tanggal kembali: '+fmt($('tglKembali').value)+'*',
 '',
-'Look dipinjam:',
+'Look collaboration:',
 ...list.map((x,i)=>`${i+1}. ${x[0]}${x[1]?' (size '+x[1]+')':''}`),
 '',
 'Saya telah membaca dan menyetujui ketentuan:',
