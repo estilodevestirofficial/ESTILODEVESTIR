@@ -98,14 +98,15 @@ footer a{color:inherit}
 <canvas id="sig" aria-label="Kotak tanda tangan"></canvas>
 <div class="row"><button type="button" id="clr">Hapus</button></div>
 <div class="err" id="err" role="alert"></div>
-<div class="row"><button class="pri full" type="submit">Lanjut</button></div>
+<div class="row"><button class="pri full" type="submit" id="go">Lanjut</button></div>
 <p class="note">Dengan menekan Lanjut, pihak talent menyetujui seluruh ketentuan di atas.</p>
 </section>
 </form>
 
 <section id="out" hidden>
 <h2>Ringkasan Perjanjian</h2>
-<p class="sub">Kirim ringkasan ini ke admin Estilo de Vestir via WhatsApp, lalu screenshot halaman ini (termasuk tanda tangan) sebagai bukti.</p>
+<p class="sub" id="saved"></p>
+<p class="sub">Kirim juga ringkasan ini ke admin Estilo de Vestir via WhatsApp sebagai konfirmasi.</p>
 <textarea id="sum" rows="14" readonly style="border:1px solid var(--line);padding:12px;font-size:14px"></textarea>
 <img id="sigImg" alt="Tanda tangan PIC" style="max-width:260px;display:block;margin-top:14px;border:1px solid var(--soft)">
 <div class="row">
@@ -128,6 +129,8 @@ footer a{color:inherit}
 {
 const $=id=>document.getElementById(id);
 const ADMIN='6287780267610';
+// Isi dengan URL Web app dari Google Apps Script. Kosong = data tidak disimpan ke Google Sheets.
+const SHEET_URL='';
 const terms=[
 'Produk wajib dikembalikan paling lambat pada tanggal kembali yang tertulis, dalam kondisi sama seperti saat diterima.',
 'Produk tidak boleh dicuci, dipermak, digunting, atau diubah dalam bentuk apa pun. Laundry dilakukan oleh Estilo de Vestir.',
@@ -159,7 +162,7 @@ $('clr').onclick=fit;
 
 const fmt=v=>v?new Date(v+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'-';
 
-$('f').addEventListener('submit',e=>{
+$('f').addEventListener('submit',async e=>{
 e.preventDefault();const err=$('err');
 const miss=[...document.querySelectorAll('#f [required]')].filter(x=>!x.value.trim());
 const list=[...items.children].map(d=>[d.querySelector('.nm').value.trim(),d.querySelector('.sz').value.trim()]).filter(x=>x[0]);
@@ -190,8 +193,21 @@ const txt=[
 '',
 'Disetujui & ditandatangani oleh '+$('pic').value+' pada '+now+'.'
 ].join('\n');
+const sig=c.toDataURL('image/png');
 $('sum').value=txt;
-$('sigImg').src=c.toDataURL('image/png');
+$('sigImg').src=sig;
+const saved=$('saved');saved.textContent='';
+if(SHEET_URL){
+const go=$('go');go.disabled=true;go.textContent='Menyimpan…';
+try{
+const r=await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({pic:$('pic').value,talent:$('talent').value,wa:$('wa').value,ig:$('ig').value,alamat:$('alamat').value,acara:$('acara').value,kota:$('kota').value,tglAcara:$('tglAcara').value,tglKembali:$('tglKembali').value,look:list.map(x=>x[0]+(x[1]?' ('+x[1]+')':'')).join(', '),sig})});
+const j=await r.json();
+if(!j.ok)throw new Error(j.error);
+saved.textContent='✓ Perjanjian tersimpan di Estilo de Vestir.';
+}catch(x){
+saved.textContent='Perjanjian belum tersimpan otomatis. Wajib kirim ringkasan via WhatsApp dan screenshot halaman ini.';
+}finally{go.disabled=false;go.textContent='Lanjut'}
+}else{saved.textContent='Kirim ringkasan via WhatsApp dan screenshot halaman ini (termasuk tanda tangan) sebagai bukti.'}
 $('waLink').href='https://wa.me/'+ADMIN+'?text='+encodeURIComponent(txt);
 $('out').hidden=false;$('out').scrollIntoView({behavior:'smooth'});
 });
