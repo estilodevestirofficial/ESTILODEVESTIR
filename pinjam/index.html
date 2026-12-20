@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan Form — Estilo De Vestir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f0f);--ink:light-dark(#000,#f2f2f2);--mute:light-dark(#757575,#9a9a9a);--line:light-dark(#000,#f2f2f2);--soft:light-dark(#e5e5e5,#2a2a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 13px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em;overflow-x:clip}
+h1,h2{font-weight:500;line-height:1.15;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.brand{display:flex;justify-content:center;padding:12px;border-bottom:1px solid var(--soft)}
+.brand img{height:46px;width:auto;display:block}
+:root[data-theme=dark] .brand img{filter:invert(1)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand img{filter:invert(1)}}
+header{max-width:640px;margin:auto;padding:40px 18px 8px}
+header h1{font-size:clamp(22px,5vw,30px)}
+header p{color:var(--mute);margin:14px 0 0;max-width:60ch}
+main{max-width:640px;margin:0 auto 56px;padding:0 18px}
+section{border-top:1px solid var(--soft);padding:28px 0}
+h2{font-size:15px;margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+label{display:block;color:var(--mute)}
+input,textarea{width:100%;font:400 16px/1.4 Inter,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;min-height:44px;margin-top:2px;text-transform:none;letter-spacing:0}
+textarea{resize:vertical}
+input:focus,textarea:focus{outline:none;border-bottom-width:2px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.item{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) 44px;gap:12px;align-items:end;margin-bottom:12px}
+button,.btn{font:inherit;letter-spacing:.06em;text-transform:uppercase;min-height:48px;padding:12px 22px;border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.pri{background:var(--ink);color:var(--bg);font-weight:500}
+.full{width:100%}
+.x{padding:0;font-size:20px;border:0;min-height:44px}
+ol{margin:0;padding-left:22px;text-transform:none;font-size:14px;letter-spacing:0}
+ol li{padding:8px 0;border-bottom:1px solid var(--soft)}
+#read[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+canvas{width:100%;height:170px;border:1px solid var(--line);background:#fff;touch-action:none;display:block;margin-top:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.err{margin-top:14px;min-height:1.2em;font-weight:500}
+.note{color:var(--mute)}
+footer{border-top:1px solid var(--soft);padding:26px 18px 60px;display:flex;flex-wrap:wrap;gap:10px 30px;color:var(--mute)}
+footer a{color:inherit}
+</style>
+<div class="brand"><a href="/" aria-label="Beranda Estilo De Vestir"><img src="../logo.png" alt="Estilo De Vestir"></a></div>
+<header>
+<h1>Loan Form &amp; Agreement</h1>
+<p>Formulir peminjaman produk untuk talent &amp; collab. Dengan mengisi dan menandatangani form ini, peminjam bertanggung jawab penuh atas barang sampai diterima kembali oleh Estilo de Vestir.</p>
+</header>
+
+<main>
+<form id="f" novalidate>
+<section>
+<h2>Data Peminjam</h2>
+<p class="sub">Penanggung jawab barang selama dipinjam.</p>
+<div class="grid">
+<label class="req">Nama lengkap PIC *<input id="pic" required autocomplete="name"></label>
+<label class="req">Talent / instansi *<input id="talent" required></label>
+<label class="req">No. WhatsApp PIC *<input id="wa" required inputmode="tel" autocomplete="tel"></label>
+<label>Username Instagram<input id="ig" placeholder="@"></label>
+</div>
+<label class="req" style="margin-top:18px">Alamat lengkap pengiriman *<textarea id="alamat" rows="2" required></textarea></label>
+</section>
+
+<section>
+<h2>Acara &amp; Jadwal</h2>
+<p class="sub">Tanggal kembali adalah batas akhir barang diterima di Estilo de Vestir.</p>
+<div class="grid">
+<label class="req">Nama acara *<input id="acara" required></label>
+<label class="req">Kota *<input id="kota" required></label>
+<label class="req">Tanggal acara *<input id="tglAcara" type="date" required></label>
+<label class="req">Tanggal kembali *<input id="tglKembali" type="date" required></label>
+</div>
+</section>
+
+<section>
+<h2>Look yang Dipinjam</h2>
+<p class="sub">Tulis nama look sesuai katalog.</p>
+<div id="items"></div>
+<button type="button" id="add">+ Tambah look</button>
+</section>
+
+<section>
+<h2>Ketentuan (wajib dibaca)</h2>
+<ol id="terms" style="margin-top:14px"></ol>
+<div class="row"><button type="button" id="read" aria-pressed="false" class="full">Sudah baca</button></div>
+</section>
+
+<section>
+<h2>Tanda Tangan</h2>
+<p class="sub">Tanda tangan PIC di dalam kotak.</p>
+<canvas id="sig" aria-label="Kotak tanda tangan"></canvas>
+<div class="row"><button type="button" id="clr">Hapus</button></div>
+<div class="err" id="err" role="alert"></div>
+<div class="row"><button class="pri full" type="submit">Lanjut</button></div>
+<p class="note">Dengan menekan Lanjut, peminjam menyetujui seluruh ketentuan di atas.</p>
+</section>
+</form>
+
+<section id="out" hidden>
+<h2>Ringkasan Perjanjian</h2>
+<p class="sub">Kirim ringkasan ini ke admin Estilo de Vestir via WhatsApp, lalu screenshot halaman ini (termasuk tanda tangan) sebagai bukti.</p>
+<textarea id="sum" rows="14" readonly style="border:1px solid var(--line);padding:12px;font-size:14px"></textarea>
+<img id="sigImg" alt="Tanda tangan PIC" style="max-width:260px;display:block;margin-top:14px;border:1px solid var(--soft)">
+<div class="row">
+<a class="btn pri" id="waLink" href="#" target="_blank" rel="noopener">Kirim via WhatsApp</a>
+<button type="button" id="copy">Salin teks</button>
+</div>
+<p class="note">WhatsApp admin: +62 877-8026-7610</p>
+<p class="note" id="copied"></p>
+</section>
+</main>
+
+<footer>
+  <span>ESTILO DE VESTIR · SEWA DRESS · JAKARTA PUSAT</span>
+  <a href="https://wa.me/6287780267610">WHATSAPP +62 877-8026-7610</a>
+  <a href="https://instagram.com/estilodevestir__">INSTAGRAM @ESTILODEVESTIR__</a>
+  <span>09.00–18.00</span>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ADMIN='6287780267610';
+const terms=[
+'Barang wajib dikembalikan paling lambat pada tanggal kembali yang tertulis, dalam kondisi sama seperti saat diterima.',
+'Barang tidak boleh dicuci, dipermak, digunting, atau diubah dalam bentuk apa pun. Laundry dilakukan oleh Estilo de Vestir.',
+'Kerusakan, noda permanen, atau kehilangan wajib diganti sebesar harga retail produk.',
+'Ongkos kirim pengembalian ditanggung peminjam. Nomor resi wajib dikirim ke admin di hari pengiriman.',
+'Barang hanya dipakai oleh talent yang disebutkan, untuk acara yang disebutkan, dan tidak dipinjamkan ke pihak lain.',
+'Peminjam wajib tag / mention @estilodevestir__ di konten acara yang menampilkan produk.',
+'Keterlambatan pengembalian wajib dikonfirmasi ke admin sebelum tanggal kembali.'
+];
+$('terms').innerHTML=terms.map(t=>`<li>${t}</li>`).join('');
+const read=$('read');
+read.onclick=()=>{const on=read.getAttribute('aria-pressed')!=='true';read.setAttribute('aria-pressed',on);read.textContent=on?'✓ Sudah baca':'Sudah baca'};
+
+const items=$('items');
+const addItem=()=>{const d=document.createElement('div');d.className='item';
+d.innerHTML='<label>Nama look<input class="nm"></label><label>Size<input class="sz"></label><button type="button" class="x" aria-label="Hapus look">×</button>';
+d.querySelector('.x').onclick=()=>{if(items.children.length>1)d.remove()};items.append(d)};
+addItem();addItem();
+$('add').onclick=addItem;
+
+const c=$('sig'),ctx=c.getContext('2d');let drawn=false,down=false;
+const fit=()=>{const r=c.getBoundingClientRect(),s=devicePixelRatio||1;c.width=r.width*s;c.height=r.height*s;ctx.setTransform(s,0,0,s,0,0);ctx.lineWidth=2.2;ctx.lineCap='round';ctx.strokeStyle='#000';drawn=false};
+const ro=new ResizeObserver(fit);ro.observe(c);
+const pt=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+c.addEventListener('pointerdown',e=>{down=true;c.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(...pt(e))});
+c.addEventListener('pointermove',e=>{if(!down)return;ctx.lineTo(...pt(e));ctx.stroke();drawn=true});
+addEventListener('pointerup',()=>down=false);
+$('clr').onclick=fit;
+
+const fmt=v=>v?new Date(v+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'-';
+
+$('f').addEventListener('submit',e=>{
+e.preventDefault();const err=$('err');
+const miss=[...document.querySelectorAll('#f [required]')].filter(x=>!x.value.trim());
+const list=[...items.children].map(d=>[d.querySelector('.nm').value.trim(),d.querySelector('.sz').value.trim()]).filter(x=>x[0]);
+if(miss.length){err.textContent='Lengkapi semua kolom bertanda *.';miss[0].focus();return}
+if(!list.length){err.textContent='Isi minimal satu look yang dipinjam.';return}
+if($('tglKembali').value<$('tglAcara').value){err.textContent='Tanggal kembali tidak boleh sebelum tanggal acara.';return}
+if(read.getAttribute('aria-pressed')!=='true'){err.textContent='Baca ketentuan lalu tekan "Sudah baca".';read.focus();return}
+if(!drawn){err.textContent='Tanda tangan PIC belum diisi.';return}
+err.textContent='';
+const now=new Date().toLocaleString('id-ID',{dateStyle:'long',timeStyle:'short'});
+const txt=[
+'*ESTILO DE VESTIR — LOAN FORM & AGREEMENT*',
+'',
+'PIC: '+$('pic').value,
+'Talent/instansi: '+$('talent').value,
+'WhatsApp: '+$('wa').value+($('ig').value?' | IG '+$('ig').value:''),
+'Alamat: '+$('alamat').value,
+'',
+'Acara: '+$('acara').value+', '+$('kota').value,
+'Tanggal acara: '+fmt($('tglAcara').value),
+'*Tanggal kembali: '+fmt($('tglKembali').value)+'*',
+'',
+'Look dipinjam:',
+...list.map((x,i)=>`${i+1}. ${x[0]}${x[1]?' (size '+x[1]+')':''}`),
+'',
+'Saya telah membaca dan menyetujui ketentuan:',
+...terms.map((t,i)=>`${i+1}. ${t}`),
+'',
+'Disetujui & ditandatangani oleh '+$('pic').value+' pada '+now+'.'
+].join('\n');
+$('sum').value=txt;
+$('sigImg').src=c.toDataURL('image/png');
+$('waLink').href='https://wa.me/'+ADMIN+'?text='+encodeURIComponent(txt);
+$('out').hidden=false;$('out').scrollIntoView({behavior:'smooth'});
+});
+
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('sum').value);$('copied').textContent='Teks tersalin.'}catch{$('sum').select();$('copied').textContent='Pilih semua teks lalu salin manual.'}};
+}
+</script>
+
+</body>
+</html>
