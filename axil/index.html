@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Order Form · Peggy Hartanto Axil Bag · Estilo De Vestir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#111; --muted:#8a8a8a; --line:#dcdcdc; --soft:#f5f5f5; --err:#b3261e; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Inter',system-ui,sans-serif; color:var(--ink); background:#fff; font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  header { position:sticky; top:0; background:#fff; z-index:5; border-bottom:1px solid var(--ink); }
+  .bar { max-width:640px; margin:0 auto; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; }
+  .brand { font-family:'EB Garamond',serif; letter-spacing:.32em; text-transform:uppercase; font-size:15px; color:var(--ink); text-decoration:none; }
+  .bar small { font-size:11px; letter-spacing:.18em; color:var(--muted); text-transform:uppercase; }
+  main { max-width:640px; margin:0 auto; padding:28px 20px 80px; }
+  h1 { font-weight:400; font-size:24px; letter-spacing:.12em; text-transform:uppercase; }
+  .lead { color:#666; margin:6px 0 4px; font-size:14px; }
+  .lead a { color:var(--ink); }
+  h2 { font-weight:500; font-size:13px; letter-spacing:.18em; text-transform:uppercase; margin:36px 0 6px; padding-bottom:8px; border-bottom:1px solid var(--ink); }
+  .field { padding:12px 0 10px; border-bottom:1px solid var(--line); }
+  label.l, .l { display:block; font-size:11px; letter-spacing:.18em; color:var(--muted); text-transform:uppercase; margin-bottom:4px; }
+  .req::after { content:" *"; color:var(--ink); }
+  input[type=text], input[type=tel], input[type=date], input[type=time], input[type=url], textarea, select {
+    width:100%; border:0; background:transparent; font:inherit; color:var(--ink); padding:4px 0; outline:none; border-radius:0; -webkit-appearance:none; appearance:none; }
+  textarea { resize:vertical; min-height:56px; }
+  input::placeholder, textarea::placeholder { color:#bdbdbd; }
+  .field:focus-within { border-bottom-color:var(--ink); }
+  .two { display:grid; grid-template-columns:1fr 1fr; column-gap:20px; }
+  .hint { font-size:12px; color:var(--muted); margin-top:6px; }
+  .err { font-size:12px; color:var(--err); margin-top:6px; display:none; }
+  .invalid .err { display:block; }
+  .invalid { border-bottom-color:var(--err) !important; }
+  .opts { display:grid; gap:8px; margin-top:6px; }
+  .opts.g2 { grid-template-columns:1fr 1fr; }
+  .opt { position:relative; }
+  .opt input { position:absolute; opacity:0; inset:0; }
+  .opt span { display:flex; justify-content:space-between; align-items:center; gap:8px; border:1px solid var(--line); padding:12px 14px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; min-height:48px; }
+  .opt span em { font-style:normal; letter-spacing:.02em; text-transform:none; color:var(--muted); font-size:12px; }
+  .opt input:checked + span { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+  .opt input:focus-visible + span { outline:2px solid var(--ink); outline-offset:2px; }
+  .sw { width:12px; height:12px; border-radius:50%; display:inline-block; margin-right:8px; vertical-align:-1px; }
+  .file { display:flex; align-items:center; gap:12px; margin-top:6px; }
+  .file label.btn { border:1px solid var(--ink); padding:10px 14px; font-size:12px; letter-spacing:.16em; text-transform:uppercase; cursor:pointer; }
+  .file input { display:none; }
+  .file img { width:56px; height:56px; object-fit:cover; border:1px solid var(--line); display:none; }
+  .file .name { font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1; min-width:0; }
+  .sumbox { border:1px solid var(--ink); padding:16px; margin-top:16px; }
+  .sumbox .row { display:flex; justify-content:space-between; font-size:14px; padding:3px 0; }
+  .sumbox .row.t { border-top:1px solid var(--line); margin-top:6px; padding-top:9px; font-weight:500; }
+  .sumbox .note { font-size:12px; color:var(--muted); margin-top:8px; }
+  .agree { display:flex; gap:12px; padding:11px 0; border-bottom:1px solid var(--line); font-size:14px; cursor:pointer; align-items:flex-start; }
+  .agree input { width:18px; height:18px; margin-top:2px; flex:none; accent-color:var(--ink); }
+  .sigwrap { position:relative; border:1px solid var(--line); margin-top:8px; height:170px; background:#fff; touch-action:none; }
+  .sigwrap canvas { width:100%; height:100%; display:block; }
+  .sigwrap .ph { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#c4c4c4; font-size:12px; letter-spacing:.16em; text-transform:uppercase; pointer-events:none; }
+  .linkbtn { background:none; border:0; font:inherit; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); text-decoration:underline; cursor:pointer; margin-top:8px; padding:0; }
+  .submit { width:100%; background:var(--ink); color:#fff; border:0; font:inherit; font-size:13px; letter-spacing:.22em; text-transform:uppercase; padding:17px; margin-top:28px; cursor:pointer; }
+  .submit[aria-busy=true] { opacity:.6; cursor:wait; }
+  .formerr { color:var(--err); font-size:13px; margin-top:12px; display:none; }
+  .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .done { display:none; text-align:center; padding:40px 0; }
+  .done h1 { margin-bottom:10px; }
+  .done .id { font-size:20px; letter-spacing:.12em; margin:18px 0 6px; font-weight:500; }
+  .done a.wa { display:inline-block; background:var(--ink); color:#fff; text-decoration:none; padding:15px 26px; font-size:12px; letter-spacing:.22em; text-transform:uppercase; margin-top:22px; }
+  footer { border-top:1px solid var(--line); padding:20px; text-align:center; font-size:11px; letter-spacing:.16em; color:var(--muted); text-transform:uppercase; }
+  footer a { color:var(--muted); }
+  #cod-wrap, #addr-wrap { display:none; }
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="https://estilodevestir.id/">Estilo de Vestir</a><small>Order form</small></div></header>
+
+<main>
+<form id="form" novalidate>
+  <h1>Order form</h1>
+  <p class="lead">Peggy Hartanto Axil Bag · exclusive collectible bag rental.</p>
+  <p class="lead">Wajib baca <a href="https://estilodevestirofficial.github.io/T-C/SnK-Estilodevestir.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> sebelum mengisi. Kolom bertanda * wajib diisi.</p>
+
+  <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+  <h2>Data penyewa</h2>
+  <div class="field"><label class="l req" for="full_name">Full name (sesuai KTP)</label><input type="text" id="full_name" name="full_name" autocomplete="name" required><div class="err">Isi nama lengkap.</div></div>
+  <div class="field"><label class="l req" for="dob">Date of birth</label><input type="date" id="dob" name="dob" required><div class="err">Penyewa minimal berusia 21 tahun.</div></div>
+  <div class="field"><label class="l req" for="whatsapp">WhatsApp number</label><input type="tel" id="whatsapp" name="whatsapp" placeholder="08xx xxxx xxxx" autocomplete="tel" required><div class="err">Isi nomor WhatsApp yang aktif.</div></div>
+  <div class="field"><label class="l req" for="instagram">Personal Instagram account</label><input type="text" id="instagram" name="instagram" placeholder="@username" required><div class="err">Isi akun Instagram pribadi.</div><div class="hint">Akun pribadi dan aktif. Tidak menerima akun anonim.</div></div>
+  <div class="field"><label class="l req" for="address">Full residential address</label><textarea id="address" name="address" autocomplete="street-address" required></textarea><div class="err">Isi alamat lengkap.</div></div>
+  <div class="field"><label class="l req" for="maps_pin">Google Maps location pin</label><input type="url" id="maps_pin" name="maps_pin" placeholder="https://maps.app.goo.gl/..." required><div class="err">Tempel link Google Maps.</div></div>
+  <div class="field" id="f_ktp"><span class="l req">Foto KTP</span>
+    <div class="file"><label class="btn" for="ktp">Upload</label><input type="file" id="ktp" accept="image/*"><img alt="Pratinjau KTP"><span class="name">Belum ada file</span></div>
+    <div class="err">Upload foto KTP yang valid.</div></div>
+
+  <h2>Item</h2>
+  <div class="field"><span class="l">Item</span><div>Peggy Hartanto Axil Bag</div></div>
+  <div class="field" id="f_colour"><span class="l req">Colour</span>
+    <div class="opts g2">
+      <label class="opt"><input type="radio" name="colour" value="Blue / Burgundy"><span><b style="font-weight:400"><i class="sw" style="background:#a9c8e8"></i>Blue / Burgundy</b></span></label>
+      <label class="opt"><input type="radio" name="colour" value="Pink / Brown"><span><b style="font-weight:400"><i class="sw" style="background:#d9a6d6"></i>Pink / Brown</b></span></label>
+    </div><div class="err">Pilih warna.</div></div>
+  <div class="field" id="f_package"><span class="l req">Rental package</span>
+    <div class="opts g2">
+      <label class="opt"><input type="radio" name="package" value="1" data-fee="550000"><span>1 day <em>Rp550.000</em></span></label>
+      <label class="opt"><input type="radio" name="package" value="3" data-fee="1200000"><span>3 days <em>Rp1.200.000</em></span></label>
+      <label class="opt"><input type="radio" name="package" value="5" data-fee="1500000"><span>5 days <em>Rp1.500.000</em></span></label>
+      <label class="opt"><input type="radio" name="package" value="7" data-fee="1800000"><span>7 days <em>Rp1.800.000</em></span></label>
+    </div><div class="err">Pilih paket sewa.</div></div>
+
+  <h2>Jadwal</h2>
+  <div class="two">
+    <div class="field"><label class="l req" for="pickup_date">Pickup date</label><input type="date" id="pickup_date" name="pickup_date" required><div class="err">Pilih tanggal.</div></div>
+    <div class="field"><label class="l req" for="pickup_time">Pickup time</label><input type="time" id="pickup_time" name="pickup_time" required><div class="err">Pilih jam.</div></div>
+  </div>
+  <div class="field"><span class="l">Return (otomatis)</span><div id="return_text">—</div><div class="hint">Tas wajib sudah diterima kembali oleh ESTILODEVESTIR paling lambat di waktu ini. Hitung waktu perjalanan kurir.</div></div>
+  <div class="field"><label class="l req" for="event_date">Event date</label><input type="date" id="event_date" name="event_date" required><div class="err">Tanggal acara harus di dalam periode sewa.</div></div>
+  <div class="field"><label class="l req" for="occasion">Occasion / event</label><input type="text" id="occasion" name="occasion" placeholder="Wedding, gala, photoshoot pribadi..." required><div class="err">Isi acara.</div></div>
+
+  <h2>Delivery</h2>
+  <div class="field" id="f_delivery"><span class="l req">Delivery method</span>
+    <div class="opts g2">
+      <label class="opt"><input type="radio" name="delivery" value="GoSend Instant"><span>GoSend</span></label>
+      <label class="opt"><input type="radio" name="delivery" value="COD"><span>COD</span></label>
+    </div><div class="err">Pilih metode pengiriman.</div></div>
+  <div id="addr-wrap" class="field"><label class="l req" for="delivery_address">Alamat pengiriman GoSend</label><textarea id="delivery_address" name="delivery_address" placeholder="Kosongkan jika sama dengan alamat di atas"></textarea><div class="hint">GoSend Instant dengan Recipient PIN. Penerima wajib ada di lokasi, tidak bisa dititipkan.</div></div>
+  <div id="cod-wrap" class="field"><span class="l req">Lokasi COD</span>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="cod_location" value="Citra Garden Puri" data-fee="0"><span>Citra Garden Puri <em>Free</em></span></label>
+      <label class="opt"><input type="radio" name="cod_location" value="Greenlake" data-fee="0"><span>Greenlake <em>Free</em></span></label>
+      <label class="opt"><input type="radio" name="cod_location" value="Thamrin Residence" data-fee="50000"><span>Thamrin Residence <em>Rp50.000</em></span></label>
+      <label class="opt"><input type="radio" name="cod_location" value="Bendungan Hilir" data-fee="50000"><span>Bendungan Hilir <em>Rp50.000</em></span></label>
+    </div><div class="err">Pilih lokasi COD.</div>
+    <div class="hint">Terlambat COD Rp50.000 per 30 menit. Batal di hari H dipotong deposit Rp200.000.</div></div>
+
+  <h2>Rekening refund deposit</h2>
+  <div class="field"><label class="l req" for="bank_holder">Bank account holder name</label><input type="text" id="bank_holder" name="bank_holder" required><div class="err">Nama pemilik rekening wajib sama dengan identitas penyewa.</div></div>
+  <div class="field"><label class="l req" for="bank_name">Bank name</label><input type="text" id="bank_name" name="bank_name" placeholder="BCA, Mandiri, ..." required><div class="err">Isi nama bank.</div></div>
+  <div class="field"><label class="l req" for="bank_number">Bank account number</label><input type="text" id="bank_number" name="bank_number" inputmode="numeric" required><div class="err">Isi nomor rekening (angka saja).</div></div>
+
+  <div class="sumbox" aria-live="polite">
+    <div class="row"><span>Rental fee</span><span id="s_fee">—</span></div>
+    <div class="row"><span>Refundable deposit</span><span>Rp1.000.000</span></div>
+    <div class="row"><span>COD fee</span><span id="s_cod">—</span></div>
+    <div class="row t"><span>Total transfer</span><span id="s_total">—</span></div>
+    <div class="note">Belum termasuk ongkir. Booking terkonfirmasi setelah pembayaran diverifikasi admin. Jangan transfer sebelum admin mengonfirmasi ketersediaan.</div>
+  </div>
+
+  <h2>Rental agreement</h2>
+  <div id="f_agree">
+    <label class="agree"><input type="checkbox" name="ag" value="1"><span>Saya telah membaca dan menyetujui seluruh Terms &amp; Conditions ESTILODEVESTIR.</span></label>
+    <label class="agree"><input type="checkbox" name="ag" value="2"><span>Saya menyetujui security deposit sebesar Rp1.000.000.</span></label>
+    <label class="agree"><input type="checkbox" name="ag" value="3"><span>Saya menyetujui kewajiban video unboxing sejak security seal masih utuh.</span></label>
+    <label class="agree"><input type="checkbox" name="ag" value="4"><span>Saya menyetujui seluruh ketentuan late return fee dan damage fee.</span></label>
+    <label class="agree"><input type="checkbox" name="ag" value="5"><span>Saya menyetujui penggantian barang identik dalam kondisi BARU atau kompensasi Rp5.000.000 apabila barang hilang, dicuri, atau mengalami kerusakan total.</span></label>
+    <label class="agree"><input type="checkbox" name="ag" value="6"><span>Saya menyetujui pembayaran denda dan kompensasi maksimal 1 × 24 jam secara lunas tanpa cicilan.</span></label>
+    <label class="agree"><input type="checkbox" name="ag" value="7"><span>Saya menyatakan seluruh informasi yang diberikan benar dan dapat dipertanggungjawabkan.</span></label>
+    <label class="agree"><input type="checkbox" name="ag" value="8"><span>Saya memahami tujuan penggunaan data pribadi untuk proses penyewaan dan perlindungan aset.</span></label>
+    <div class="err" style="padding-top:4px">Centang semua poin persetujuan.</div>
+  </div>
+
+  <div class="field" id="f_sig" style="border:0"><span class="l req">Signature</span>
+    <div class="sigwrap"><canvas id="sig"></canvas><div class="ph" id="sigph">Tanda tangan di sini</div></div>
+    <button type="button" class="linkbtn" id="sigclear">Hapus tanda tangan</button>
+    <div class="err">Tanda tangan diperlukan.</div></div>
+
+  <button type="submit" class="submit" id="submit">Kirim order</button>
+  <p class="formerr" id="formerr" role="alert"></p>
+</form>
+
+<section class="done" id="done" aria-live="polite">
+  <h1>Terima kasih</h1>
+  <p class="lead">Order kamu sudah kami terima. Order ID:</p>
+  <div class="id" id="order_id"></div>
+  <p class="lead">Lanjutkan konfirmasi ke WhatsApp admin untuk cek ketersediaan dan pembayaran.</p>
+  <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Konfirmasi via WhatsApp</a>
+</section>
+</main>
+
+<footer>Estilo de Vestir · Jakarta · <a href="https://wa.me/6287780267610">WhatsApp +62 877-8026-7610</a></footer>
+
+<script>
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxNFg-_nDpghRkTUVXtXIVg5N5AplmJ-F2131ayiXUeUdN5hI0Kpc65ztR_URysUOy0/exec';
+const WA_NUMBER = '6287780267610';
+const DEPOSIT = 1000000;
+
+const $ = s => document.querySelector(s);
+const form = $('#form');
+const rp = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
+const val = name => (form.elements[name] && form.elements[name].value || '').trim();
+const checked = name => form.querySelector(`input[name="${name}"]:checked`);
+const pad = n => String(n).padStart(2, '0');
+const days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+
+function returnDate() {
+  const pkg = checked('package'), d = val('pickup_date'), t = val('pickup_time');
+  if (!pkg || !d || !t) return null;
+  const [y, m, dd] = d.split('-').map(Number), [hh, mi] = t.split(':').map(Number);
+  const r = new Date(y, m - 1, dd, hh, mi);
+  r.setDate(r.getDate() + Number(pkg.value));
+  return r;
+}
+function fmt(r) { return `${days[r.getDay()]}, ${r.getDate()} ${months[r.getMonth()]} ${r.getFullYear()} · ${pad(r.getHours())}.${pad(r.getMinutes())} WIB`; }
+
+function update() {
+  const del = checked('delivery');
+  $('#cod-wrap').style.display = del && del.value === 'COD' ? 'block' : 'none';
+  $('#addr-wrap').style.display = del && del.value !== 'COD' ? 'block' : 'none';
+  const pkg = checked('package'), cod = checked('cod_location');
+  const fee = pkg ? Number(pkg.dataset.fee) : 0;
+  const codFee = del && del.value === 'COD' && cod ? Number(cod.dataset.fee) : 0;
+  $('#s_fee').textContent = pkg ? rp(fee) : '—';
+  $('#s_cod').textContent = del && del.value === 'COD' ? (cod ? (codFee ? rp(codFee) : 'Free') : '—') : '—';
+  $('#s_total').textContent = pkg ? rp(fee + DEPOSIT + codFee) : '—';
+  const r = returnDate();
+  $('#return_text').textContent = r ? fmt(r) : '—';
+}
+form.addEventListener('input', e => { update(); const f = e.target.closest('.field, #f_agree'); if (f) f.classList.remove('invalid'); });
+form.addEventListener('change', update);
+$('#pickup_date').min = new Date().toISOString().slice(0, 10);
+
+function age(dob) {
+  const [y, m, d] = dob.split('-').map(Number), now = new Date();
+  let a = now.getFullYear() - y;
+  if (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d)) a--;
+  return a;
+}
+const norm = s => s.toLowerCase().replace(/[^a-z]/g, '');
+
+/* image compression */
+const images = { ktp: null };
+function compress(file, max = 1600) {
+  return new Promise((resolve, reject) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg', 0.82));
+    };
+    img.onerror = () => reject(new Error('Gambar tidak bisa dibaca'));
+    img.src = url;
+  });
+}
+['ktp'].forEach(id => {
+  const input = document.getElementById(id), box = input.closest('.file');
+  input.addEventListener('change', async () => {
+    const f = input.files[0]; if (!f) return;
+    try {
+      images[id] = await compress(f);
+      box.querySelector('img').src = images[id]; box.querySelector('img').style.display = 'block';
+      box.querySelector('.name').textContent = f.name;
+      input.closest('.field').classList.remove('invalid');
+    } catch (e) { box.querySelector('.name').textContent = 'File tidak bisa dibaca, coba foto lain'; images[id] = null; }
+  });
+});
+
+/* signature pad */
+const cv = $('#sig'), ctx = cv.getContext('2d');
+let drawing = false, hasSig = false, last = null;
+function sizeCanvas() {
+  const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  const data = hasSig ? cv.toDataURL() : null;
+  cv.width = r.width * dpr; cv.height = r.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#111';
+  if (data) { const im = new Image(); im.onload = () => ctx.drawImage(im, 0, 0, r.width, r.height); im.src = data; }
+}
+sizeCanvas(); window.addEventListener('resize', sizeCanvas);
+const pt = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+cv.addEventListener('pointerdown', e => { drawing = true; last = pt(e); cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => {
+  if (!drawing) return; const p = pt(e);
+  ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p;
+  if (!hasSig) { hasSig = true; $('#sigph').style.display = 'none'; $('#f_sig').classList.remove('invalid'); }
+});
+['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => cv.addEventListener(ev, () => drawing = false));
+$('#sigclear').addEventListener('click', () => { ctx.clearRect(0, 0, cv.width, cv.height); hasSig = false; $('#sigph').style.display = 'flex'; });
+function sigData() {
+  const out = document.createElement('canvas'); out.width = cv.width; out.height = cv.height;
+  const o = out.getContext('2d'); o.fillStyle = '#fff'; o.fillRect(0, 0, out.width, out.height); o.drawImage(cv, 0, 0);
+  return out.toDataURL('image/png');
+}
+
+/* validation */
+function validate() {
+  const bad = [];
+  const mark = (id, ok) => { const el = document.getElementById(id); const f = el.closest('.field') || el; f.classList.toggle('invalid', !ok); if (!ok) bad.push(f); };
+  mark('full_name', val('full_name').length >= 3);
+  mark('dob', !!val('dob') && age(val('dob')) >= 21);
+  mark('whatsapp', val('whatsapp').replace(/\D/g, '').length >= 9);
+  mark('instagram', val('instagram').replace('@', '').length >= 2);
+  mark('address', val('address').length >= 10);
+  mark('maps_pin', /^https?:\/\/\S+/.test(val('maps_pin')));
+  mark('f_ktp', !!images.ktp);
+  mark('f_colour', !!checked('colour'));
+  mark('f_package', !!checked('package'));
+  mark('pickup_date', !!val('pickup_date'));
+  mark('pickup_time', !!val('pickup_time'));
+  const r = returnDate(), ev = val('event_date');
+  let evOk = !!ev;
+  if (ev && r && val('pickup_date')) { evOk = ev >= val('pickup_date') && ev <= `${r.getFullYear()}-${pad(r.getMonth() + 1)}-${pad(r.getDate())}`; }
+  mark('event_date', evOk);
+  mark('occasion', !!val('occasion'));
+  const del = checked('delivery');
+  mark('f_delivery', !!del);
+  if (del && del.value === 'COD') mark('cod-wrap', !!checked('cod_location'));
+  mark('bank_holder', !!val('bank_holder') && norm(val('bank_holder')) === norm(val('full_name')));
+  mark('bank_name', !!val('bank_name'));
+  mark('bank_number', /^\d{6,20}$/.test(val('bank_number').replace(/[\s-]/g, '')));
+  const agAll = [...form.querySelectorAll('input[name="ag"]')].every(c => c.checked);
+  $('#f_agree').classList.toggle('invalid', !agAll); if (!agAll) bad.push($('#f_agree'));
+  mark('f_sig', hasSig);
+  return bad;
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  $('#formerr').style.display = 'none';
+  if (val('website')) return;
+  const bad = validate();
+  if (bad.length) { bad[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  const btn = $('#submit'); btn.setAttribute('aria-busy', 'true'); btn.disabled = true; btn.textContent = 'Mengirim...';
+  const pkg = checked('package'), del = checked('delivery'), cod = checked('cod_location'), r = returnDate();
+  const codFee = del.value === 'COD' && cod ? Number(cod.dataset.fee) : 0;
+  const payload = {
+    full_name: val('full_name'), dob: val('dob'), whatsapp: val('whatsapp'), instagram: val('instagram'),
+    address: val('address'), maps_pin: val('maps_pin'),
+    item: 'Peggy Hartanto Axil Bag', colour: checked('colour').value, package_days: Number(pkg.value),
+    rental_fee: Number(pkg.dataset.fee), deposit: DEPOSIT, cod_fee: codFee, total: Number(pkg.dataset.fee) + DEPOSIT + codFee,
+    pickup_date: val('pickup_date'), pickup_time: val('pickup_time'),
+    return_due: `${r.getFullYear()}-${pad(r.getMonth() + 1)}-${pad(r.getDate())} ${pad(r.getHours())}:${pad(r.getMinutes())}`,
+    event_date: val('event_date'), occasion: val('occasion'),
+    delivery: del.value, cod_location: del.value === 'COD' && cod ? cod.value : '',
+    delivery_address: del.value === 'COD' ? '' : (val('delivery_address') || val('address')),
+    bank_holder: val('bank_holder'), bank_name: val('bank_name'), bank_number: val('bank_number').replace(/[\s-]/g, ''),
+    agreements: 'All 8 agreed', ktp: images.ktp, signature: sigData(),
+    user_agent: navigator.userAgent
+  };
+  try {
+    const res = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || 'Gagal menyimpan');
+    form.style.display = 'none';
+    $('#order_id').textContent = data.order_id;
+    const msg = `Halo admin Estilo De Vestir, saya sudah isi order form.\nOrder ID: ${data.order_id}\nNama: ${payload.full_name}\nItem: Peggy Hartanto Axil Bag (${payload.colour})\nPaket: ${payload.package_days} hari, mulai ${payload.pickup_date} ${payload.pickup_time}\nMohon dicek ketersediaannya. Terima kasih.`;
+    $('#wa').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    $('#done').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    $('#formerr').textContent = 'Order belum terkirim. Cek koneksi lalu coba lagi, atau hubungi admin via WhatsApp.';
+    $('#formerr').style.display = 'block';
+  } finally {
+    btn.removeAttribute('aria-busy'); btn.disabled = false; btn.textContent = 'Kirim order';
+  }
+});
+update();
+</script>
+</body>
+</html>
